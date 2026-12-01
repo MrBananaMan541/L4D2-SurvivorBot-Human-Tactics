@@ -3,7 +3,7 @@
   addonSteamAppID   	550
   addontitle		"Survivor Bots Human Tactics"
   addonversion	    	"1.0"
-  addonauthor 	   	"MrBananaMan541 and Jean"
-  addonDescription  	"An attempt to make the survivor bots act and think more humanly"
+  addonauthor 	   	"MrBananaMan541 and Lambdaaaaa"
+  addonDescription  	"An attempt to make survivor bots act and think more humanly"
   addonContent_Script 	1
 }

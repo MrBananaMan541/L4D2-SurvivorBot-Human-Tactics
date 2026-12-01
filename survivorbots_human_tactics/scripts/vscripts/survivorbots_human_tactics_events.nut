@@ -6,6 +6,27 @@
 	SurvivorBots_Human_Tactics.InitializeSurvivors();
 }
 
+::SurvivorBots_Human_Tactics.Events.OnGameEvent_player_hurt <- function (params)
+{
+	local player = g_MapScript.GetPlayerFromUserID(params["userid"]);
+	local currentBotNavArea = NavMesh.GetNavArea(player.GetOrigin(), 120.0);
+
+	if (IsPlayerABot(player))
+	{
+		local weapon = "";
+		if ("weapon" in params)
+			weapon = params["weapon"];
+
+		if (currentBotNavArea != null && currentBotNavArea.IsDamaging())
+			SurvivorBots_Human_Tactics.TryDodgeSpit(player);
+		//If the damage came from spit or flame, continue below
+		else if (weapon == "insect_swarm" || weapon == "inferno")
+		{
+			SurvivorBots_Human_Tactics.TryDodgeSpit(player);
+		}
+	}
+}
+
 //Taken from Left4Bots2, to help with the bot's pathfinding
 ::SurvivorBots_Human_Tactics.Events.OnGameEvent_spit_burst <- function (params)
 {

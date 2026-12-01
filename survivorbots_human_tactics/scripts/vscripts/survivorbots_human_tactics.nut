@@ -26,7 +26,9 @@ if (!IncludeScript("left4lib_logger"))
 	SurvivorsBeenInitialized = false
 	Events = {}
 	Survivors = []
+	Player = {}
 	Bots = []
+	AvoidNavMeshWeight = 20
 }
 
 ::SurvivorBots_Human_Tactics.InitializeSurvivors <- function()
@@ -51,6 +53,7 @@ if (!IncludeScript("left4lib_logger"))
 		Survivors.append(survivor);
 
 		if (!IsPlayerABot(survivor))
+			Player = survivor;
 			continue;
 
 		Bots.append(survivor);
@@ -58,6 +61,12 @@ if (!IncludeScript("left4lib_logger"))
 	
 	Logger.Debug("[DEBUG] Survivors array initialized");
 	SurvivorsBeenInitialized = true;
+}
+
+// Is bot an AI handled survivor bot? (basically is bot in Bots?)
+::SurvivorBots_Human_Tactics.IsHandledBot <- function (bot)
+{
+	return bot && bot.IsValid() && bot.GetPlayerUserId() in Bots;
 }
 
 //Taken from Left4Bots2, to help with the bot's pathfinding

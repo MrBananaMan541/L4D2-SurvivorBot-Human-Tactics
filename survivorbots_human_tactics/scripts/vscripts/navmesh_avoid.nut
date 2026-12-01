@@ -16,7 +16,7 @@
 	}
 
 	if (i > 0 && i <= 6)
-		BotHighPriorityMove(bot, p2);
+		::SurvivorBots_Human_Tactics.BotHighPriorityMove(bot, p2);
 }
 
 //Taken from Left4Bots2, to help with the bot's pathfinding
@@ -29,7 +29,7 @@
 		return;
 
 	local kvs = { classname = "script_nav_blocker", origin = spit.GetOrigin(), 
-		extent = Vector(Settings.dodge_spit_radius, Settings.dodge_spit_radius, Settings.dodge_spit_radius), teamToBlock = "2", affectsFlow = "0" };
+		extent = Vector(150, 150, 150), teamToBlock = "2", affectsFlow = "0" };
 	local ent = g_ModeScript.CreateSingleSimpleEntityFromTable(kvs);
 	ent.ValidateScriptScope();
 	Logger.Debug("Created script_nav_blocker (spit): " + ent.GetName());
@@ -60,10 +60,14 @@
 	Logger.Debug("Find Spitter Death Pool - acid pool: " + spit);
 	
 	
-	foreach (bot in Bots)
+	foreach (survivorBot in Bots)
 	{
-		if (bot.IsValid() && !SurvivorCantMove(bot, bot.GetScriptScope().Waiting))
-			TryDodgeSpit(bot, spit);
+        // if (survivorBot.GetHealthBuffer() / 3 <= ::SurvivorBots_Human_Tactics.AvoidNavMeshWeight)
+        //     CommandABot({ bot = survivorBot, cmd = DirectorScript.BOT_CMD_MOVE, pos = ::SurvivorBots_Human_Tactics.Player.GetOrigin()});
+        //     continue;
+
+		if (survivorBot.IsValid() && !SurvivorCantMove(survivorBot, survivorBot.GetScriptScope().Waiting))
+			TryDodgeSpit(survivorBot, spit);
 	}
 	
 	Left4Timers.AddTimer(null, 3.8, ::SurvivorBots_Human_Tactics.SpitterSpitBlockNav.bindenv(::SurvivorBots_Human_Tactics), { spit_ent = spit });
