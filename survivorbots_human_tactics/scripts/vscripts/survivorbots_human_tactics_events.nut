@@ -39,7 +39,7 @@
 	if (!spitter || !spit || !spitter.IsValid() || !spit.IsValid())
 		return;
 
-	SurvivorBots_Human_Tactics.Logger("SurvivorBots_Human_Tactics.OnGameEvent_spit_burst - spitter: " + spitter.GetPlayerName());
+	::SurvivorBots_Human_Tactics.Logger("SurvivorBots_Human_Tactics.OnGameEvent_spit_burst - spitter: " + spitter.GetPlayerName());
 
 	foreach (bot in ::SurvivorBots_Human_Tactics.Bots)
 	{
@@ -78,4 +78,10 @@
 		//case 7: //Witch 	"witch_killed"
 		//case 8: //Tank 	"player_incapacitated", "tank_killed"
 	}
+}
+
+::SurvivorBots_Human_Tactics.Events.OnGameEvent_round_start <- function (params)
+{
+	if (::SurvivorBots_Human_Tactics.Initialized)
+		EntFire("worldspawn", "RunScriptFile", "weapon_boot", 0.2);
 }

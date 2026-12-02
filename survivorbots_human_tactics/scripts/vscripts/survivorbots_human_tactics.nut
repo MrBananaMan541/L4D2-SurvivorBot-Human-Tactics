@@ -22,6 +22,7 @@ if (!IncludeScript("left4lib_logger"))
 
 ::SurvivorBots_Human_Tactics <-
 {
+	Initialized = false
 	Logger = Left4Logger("L4B")
 	SurvivorsBeenInitialized = false
 	Events = {}
@@ -29,6 +30,29 @@ if (!IncludeScript("left4lib_logger"))
 	Player = {}
 	Bots = []
 	AvoidNavMeshWeight = 20
+}
+
+IncludeScript("survivorbots_human_tactics_settings");
+
+::SurvivorBots_Human_Tactics.Initialize <- function (shouldLoad)
+{
+	if (Initialized)
+	{
+		Logger.Debug("SurvivorBots_Human_Tactics already initialized");
+		return;
+	}
+
+	printl("[DEBUG] Initializing SurvivorBots_Human_Tactics");
+
+	if (shouldLoad)
+	{
+		__CollectEventCallbacks(::SurvivorBots_Human_Tactics.Events, "OnGameEvent_", "GameEventCallbacks", RegisterScriptGameEventListener);
+
+		//Load in the decision tree/mapspawn_addon.nut
+		EntFire("worldspawn", "RunScriptFile", "weapon_boot", 0.2);
+	}
+
+	Initialized = true;
 }
 
 ::SurvivorBots_Human_Tactics.InitializeSurvivors <- function()
@@ -43,7 +67,7 @@ if (!IncludeScript("left4lib_logger"))
 	while ((survivor = Entities.FindByClassname(survivor, "player")) != null)
 	{
 		//We only want survivors
-        if (!survivor.IsSurvivor() && !(team == 0 || NetProps.GetPropInt(ent, "m_iTeamNum") == team))
+        if (!survivor.IsSurvivor() && !(NetProps.GetPropInt(ent, "m_iTeamNum") == 0 || NetProps.GetPropInt(ent, "m_iTeamNum") == TEAM_SURVIVORS))
             continue;
 
         if (survivor.IsDead() || survivor.IsIncapacitated())
@@ -119,4 +143,10 @@ else
 
 IncludeScript("survivorbots_human_tactics_events");
 
-__CollectEventCallbacks(::SurvivorBots_Human_Tactics.Events, "OnGameEvent_", "GameEventCallbacks", RegisterScriptGameEventListener);
+{
+	if (::SurvivorBots_Human_Tactics.Settings.ShouldAutoLoad)
+	{
+		printl("Auto loading the main script...");
+		::SurvivorBots_Human_Tactics.Initialize(::SurvivorBots_Human_Tactics.Settings.ShouldAutoLoad);
+	}
+}

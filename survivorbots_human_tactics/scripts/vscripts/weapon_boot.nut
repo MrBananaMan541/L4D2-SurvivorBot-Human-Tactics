@@ -7,7 +7,7 @@
 local experimentMode = true;
 
 // Load shared AI code
-IncludeScript("team15_weapon_core", this);
+IncludeScript("weapon_core");
 
 // Start in selected mode
 ResearchV3.Start(experimentMode);
