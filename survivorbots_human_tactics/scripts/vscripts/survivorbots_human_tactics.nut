@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //     GitHub:		https://github.com/MrBananaMan541/L4D2-SurvivorBot-Human-Tactics
-//     Workshop:	
+//     Workshop:
 //--------------------------------------------------------------------------------------------------
 
 Msg("Including survivorbots_human_tactics...\n");
@@ -18,6 +18,8 @@ if (!IncludeScript("left4lib_simplehud"))
 	error("[L4F][ERROR] Failed to include 'left4lib_simplehud', please make sure the 'Left 4 Lib' addon is installed and enabled!\n");
 if (!IncludeScript("left4lib_logger"))
 	error("[L4F][ERROR] Failed to include 'left4lib_logger', please make sure the 'Left 4 Lib' addon is installed and enabled!\n");
+if (!IncludeScript("left4lib_utils"))
+	error("[L4F][ERROR] Failed to include 'left4lib_utils', please make sure the 'Left 4 Lib' addon is installed and enabled!");
 
 
 ::SurvivorBots_Human_Tactics <-
@@ -80,9 +82,10 @@ IncludeScript("survivorbots_human_tactics_settings");
 			Player = survivor;
 			continue;
 
-		Bots.append(survivor);
+		printl("[DEBUG] " + survivor.GetPlayerName() + " has been added to bots array");
+		Bots.append(survivor.GetPlayerName());
 	}
-	
+
 	Logger.Debug("[DEBUG] Survivors array initialized");
 	SurvivorsBeenInitialized = true;
 }
@@ -90,7 +93,9 @@ IncludeScript("survivorbots_human_tactics_settings");
 // Is bot an AI handled survivor bot? (basically is bot in Bots?)
 ::SurvivorBots_Human_Tactics.IsHandledBot <- function (bot)
 {
-	return bot && bot.IsValid() && bot.GetPlayerUserId() in Bots;
+	// printl("[DEBUG] " + bot.GetPlayerName() + " is valid: " + bot.IsValid());
+	// printl("[DEBUG] " + bot.GetPlayerName() + "'s id is in Bots array: " + IsPlayerABot(bot));
+	return bot && bot.IsValid() && IsPlayerABot(bot);
 }
 
 //Taken from Left4Bots2, to help with the bot's pathfinding
@@ -98,22 +103,24 @@ IncludeScript("survivorbots_human_tactics_settings");
 {
 	if (!destPos || !IsHandledBot(bot))
 	{
-		Logger.Error("[AI]Can't execute High Priority MOVE; invalid bot/destination (bot: " + bot + " - destPos: " + destPos + ")");
+		Logger.Error("[AI]Can't execute High Priority MOVE; invalid bot/destination (bot: " + bot.GetPlayerName() + " - destPos: " + destPos + ")");
 		return false;
 	}
 
-	local scope = bot.GetScriptScope();
+	// local scope = bot.GetScriptScope();
 
-	if (SurvivorCantMove(bot, scope.Waiting))
+	if (SurvivorCantMove(bot))
 	{
 		Logger.Debug("[AI]" + bot.GetPlayerName() + " can't execute High Priority MOVE now; bot can't move");
 		return false;
 	}
 
-	scope.MoveType = AI_MOVE_TYPE.HighPriority;
-	scope.MoveTime = Time();
-	scope.MoveTimeout = 5.0;
-	scope.BotMoveTo(destPos, true);
+	// scope.MoveType = AI_MOVE_TYPE.HighPriority;
+	// scope.MoveTime = Time();
+	// scope.MoveTimeout = 5.0;
+	// scope.BotMoveTo(destPos, true);
+
+	Left4Utils.BotCmdMove(bot, destPos);
 
 	Logger.Debug("[AI]" + bot.GetPlayerName() + " - High Priority MOVE -> " + destPos);
 

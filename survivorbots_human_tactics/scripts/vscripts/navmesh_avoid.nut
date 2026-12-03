@@ -11,12 +11,12 @@
 	local i = 0;
 	while ((p1 - p2).Length() <= dodge_spit_radius && ++i <= 6)
 	{
-		Logger.Debug(bot.GetPlayerName() + ".TryGetPathableLocationWithin - i = " + i);
+		printl(bot.GetPlayerName() + ".TryGetPathableLocationWithin - i = " + i);
 		p2 = bot.TryGetPathableLocationWithin(dodge_spit_radius + 150);
 	}
 
 	if (i > 0 && i <= 6)
-		::SurvivorBots_Human_Tactics.BotHighPriorityMove(bot, p2);
+		SurvivorBots_Human_Tactics.BotHighPriorityMove(bot, p2);
 }
 
 //Taken from Left4Bots2, to help with the bot's pathfinding
@@ -28,11 +28,11 @@
 	if (!spit || !spit.IsValid())
 		return;
 
-	local kvs = { classname = "script_nav_blocker", origin = spit.GetOrigin(), 
+	local kvs = { classname = "script_nav_blocker", origin = spit.GetOrigin(),
 		extent = Vector(150, 150, 150), teamToBlock = "2", affectsFlow = "0" };
 	local ent = g_ModeScript.CreateSingleSimpleEntityFromTable(kvs);
 	ent.ValidateScriptScope();
-	Logger.Debug("Created script_nav_blocker (spit): " + ent.GetName());
+	printl("Created script_nav_blocker (spit): " + ent.GetName());
 
 	DoEntFire("!self", "SetParent", "!activator", 0, spit, ent); // I parent the nav blocker to the spit entity so it is automatically killed when the spit is gone
 	DoEntFire("!self", "BlockNav", "", 0, null, ent);
@@ -43,7 +43,7 @@
 ::SurvivorBots_Human_Tactics.FindSpitterDeathPool <- function (spitterpos)
 {
 	local spit = null;
-	
+
 	for (local ent; ent = Entities.FindByClassnameWithin(ent, "insect_swarm", spitterpos, 300); )
 	{
 		//lxc compare pos to find the dead spitter's acid
@@ -53,22 +53,22 @@
 			break;
 		}
 	}
-	
+
 	if (!spit)
 		return;
-	
-	Logger.Debug("Find Spitter Death Pool - acid pool: " + spit);
-	
-	
-	foreach (survivorBot in Bots)
+
+	printl("Find Spitter Death Pool - acid pool: " + spit);
+
+
+	foreach(survivorBot in SurvivorBots_Human_Tactics.Bots)
 	{
         // if (survivorBot.GetHealthBuffer() / 3 <= ::SurvivorBots_Human_Tactics.AvoidNavMeshWeight)
         //     CommandABot({ bot = survivorBot, cmd = DirectorScript.BOT_CMD_MOVE, pos = ::SurvivorBots_Human_Tactics.Player.GetOrigin()});
         //     continue;
 
-		if (survivorBot.IsValid() && !SurvivorCantMove(survivorBot, survivorBot.GetScriptScope().Waiting))
-			TryDodgeSpit(survivorBot, spit);
+		if (survivorBot.IsValid() && !SurvivorBots_Human_Tactics.SurvivorCantMove(survivorBot, survivorBot.GetScriptScope().Waiting))
+			SurvivorBots_Human_Tactics.TryDodgeSpit(survivorBot, spit);
 	}
-	
+
 	Left4Timers.AddTimer(null, 3.8, ::SurvivorBots_Human_Tactics.SpitterSpitBlockNav.bindenv(::SurvivorBots_Human_Tactics), { spit_ent = spit });
 }

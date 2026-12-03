@@ -9,7 +9,9 @@
 ::SurvivorBots_Human_Tactics.Events.OnGameEvent_player_hurt <- function (params)
 {
 	local player = g_MapScript.GetPlayerFromUserID(params["userid"]);
+	//printl("[DEBUG] Player in game event player hurt is: " + player.GetPlayerName());
 	local currentBotNavArea = NavMesh.GetNavArea(player.GetOrigin(), 120.0);
+	//printl("[DEBUG] The current nav area " + player.GetPlayerName() + " is in in game event player hurt is: " + currentBotNavArea);
 
 	if (IsPlayerABot(player))
 	{
@@ -31,7 +33,7 @@
 ::SurvivorBots_Human_Tactics.Events.OnGameEvent_spit_burst <- function (params)
 {
 	if (!SurvivorBots_Human_Tactics.SurvivorsBeenInitialized)
-		InitializeSurvivors();
+		SurvivorBots_Human_Tactics.InitializeSurvivors();
 
 	local spitter = g_MapScript.GetPlayerFromUserID(params["userid"]);
 	local spit = EntIndexToHScript(params["subject"]);
@@ -39,14 +41,14 @@
 	if (!spitter || !spit || !spitter.IsValid() || !spit.IsValid())
 		return;
 
-	::SurvivorBots_Human_Tactics.Logger("SurvivorBots_Human_Tactics.OnGameEvent_spit_burst - spitter: " + spitter.GetPlayerName());
+	printl("SurvivorBots_Human_Tactics.OnGameEvent_spit_burst - spitter: " + spitter.GetPlayerName());
 
-	foreach (bot in ::SurvivorBots_Human_Tactics.Bots)
+	foreach (bot in SurvivorBots_Human_Tactics.Bots)
 	{
 		if (bot.IsValid() && !SurvivorBots_Human_Tactics.SurvivorCantMove(bot, bot.GetScriptScope().Waiting))
 			SurvivorBots_Human_Tactics.TryDodgeSpit(bot, spit);
 	}
-	
+
 	Left4Timers.AddTimer(null, 3.8, ::SurvivorBots_Human_Tactics.SpitterSpitBlockNav.bindenv(::SurvivorBots_Human_Tactics), { spit_ent = spit });
 }
 
@@ -61,7 +63,7 @@
 		{
 			if (params["victim"] in ::Left4Bots.CommonInfected)
 				delete ::Left4Bots.CommonInfected[params["victim"]];
-		
+
 			//printl(Left4Bots.CommonInfected.len());
 			break;
 		}*/
@@ -82,6 +84,6 @@
 
 ::SurvivorBots_Human_Tactics.Events.OnGameEvent_round_start <- function (params)
 {
-	if (::SurvivorBots_Human_Tactics.Initialized)
+	if (SurvivorBots_Human_Tactics.Initialized)
 		EntFire("worldspawn", "RunScriptFile", "weapon_boot", 0.2);
 }
