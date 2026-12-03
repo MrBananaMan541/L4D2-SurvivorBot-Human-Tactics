@@ -69,14 +69,12 @@ IncludeScript("survivorbots_human_tactics_settings");
 	while ((survivor = Entities.FindByClassname(survivor, "player")) != null)
 	{
 		//We only want survivors
-        if (!survivor.IsSurvivor() && !(NetProps.GetPropInt(ent, "m_iTeamNum") == 0 || NetProps.GetPropInt(ent, "m_iTeamNum") == TEAM_SURVIVORS))
-            continue;
-
-        if (survivor.IsDead() || survivor.IsIncapacitated())
+        if (!survivor.IsSurvivor() || survivor.IsDead() || survivor.IsIncapacitated())
             continue;
 
 		//Add the new survivor to the survivor table
 		Survivors.append(survivor);
+		printl("[DEBUG] " + survivor.GetPlayerName() + " has been added to survivors array");
 
 		if (!IsPlayerABot(survivor))
 			Player = survivor;
@@ -154,5 +152,10 @@ IncludeScript("survivorbots_human_tactics_events");
 	{
 		printl("Auto loading the main script...");
 		::SurvivorBots_Human_Tactics.Initialize(::SurvivorBots_Human_Tactics.Settings.ShouldAutoLoad);
+	}
+	else
+	{
+		printl("Loading in always printing out player healths...");
+		__CollectEventCallbacks(::SurvivorBots_Human_Tactics.Events, "AlwaysOnGameEvent_", "GameEventCallbacks", RegisterScriptGameEventListener);
 	}
 }

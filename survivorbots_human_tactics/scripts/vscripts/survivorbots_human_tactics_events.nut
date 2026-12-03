@@ -6,6 +6,40 @@
 	SurvivorBots_Human_Tactics.InitializeSurvivors();
 }
 
+//This one loads when auto load is on
+::SurvivorBots_Human_Tactics.Events.OnGameEvent_player_left_safe_area <- function (params)
+{
+	local bot = null;
+
+	while ((bot = Entities.FindByClassname(bot, "player")) != null)
+    {
+    	if (!bot.IsSurvivor() || !IsPlayerABot(bot) || bot.IsDead())
+    		continue;
+
+		printl("[DEBUG] bot has " + bot.GetHealth() + " health");
+    }
+
+	// foreach (survivor in SurvivorBots_Human_Tactics.Survivors)
+	// 	printl("[DEBUG] " survivor.GetPLayerName() + " has " + survivor.GetHealth() + " health");
+}
+
+//This one loads when autoload is off
+::SurvivorBots_Human_Tactics.Events.AlwaysOnGameEvent_player_left_safe_area <- function (params)
+{
+	local bot = null;
+
+	while ((bot = Entities.FindByClassname(bot, "player")) != null)
+    {
+    	if (!bot.IsSurvivor() || !IsPlayerABot(bot) || bot.IsDead())
+    		continue;
+
+		printl("[DEBUG] " bot.GetPlayerName() + " has " + bot.GetHealth() + " health");
+    }
+
+	// foreach (survivor in SurvivorBots_Human_Tactics.Survivors)
+	// 	printl("[DEBUG] " survivor.GetPLayerName() + " has " + survivor.GetHealth() + " health");
+}
+
 ::SurvivorBots_Human_Tactics.Events.OnGameEvent_player_hurt <- function (params)
 {
 	local player = g_MapScript.GetPlayerFromUserID(params["userid"]);
