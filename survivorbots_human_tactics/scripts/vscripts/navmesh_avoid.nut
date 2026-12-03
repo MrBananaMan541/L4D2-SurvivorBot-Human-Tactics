@@ -1,25 +1,25 @@
-//Taken from Left4Bots2, to help with the bot's pathfinding
 // 'bot' will try to dodge the 'spit'
-::SurvivorBots_Human_Tactics.TryDodgeSpit <- function (bot, spit = null) // TODO: Improve (maybe just move to the position of a teammate who is not in spit radius)
+::SurvivorBots_Human_Tactics.TryDodgeSpit <- function (bot, spit = null, pos = null)
 {
-	local dodge_spit_radius = 150;
+	local dodge_spit_radius = 200;
 	local p2 = bot.GetOrigin();
 	local p1 = p2;
 	if (spit)
 		p1 = spit.GetOrigin();
+	else if (pos)
+		p1 = pos;
 
 	local i = 0;
 	while ((p1 - p2).Length() <= dodge_spit_radius && ++i <= 6)
 	{
-		printl(bot.GetPlayerName() + ".TryGetPathableLocationWithin - i = " + i);
-		p2 = bot.TryGetPathableLocationWithin(dodge_spit_radius + 150);
+		//printl(bot.GetPlayerName() + ".TryGetPathableLocationWithin - i = " + i);
+		p2 = bot.TryGetPathableLocationWithin(dodge_spit_radius * 2);
 	}
 
 	if (i > 0 && i <= 6)
 		SurvivorBots_Human_Tactics.BotHighPriorityMove(bot, p2);
 }
 
-//Taken from Left4Bots2, to help with the bot's pathfinding
 // Creates a script_nav_blocker on the landed spitter's spit and parents it to the spit's entity so it's automatically removed once the spit is gone
 // Must set params["spit_ent"] as the spit's entity
 ::SurvivorBots_Human_Tactics.SpitterSpitBlockNav <- function (params)
@@ -29,7 +29,7 @@
 		return;
 
 	local kvs = { classname = "script_nav_blocker", origin = spit.GetOrigin(),
-		extent = Vector(150, 150, 150), teamToBlock = "2", affectsFlow = "0" };
+		extent = Vector(200, 200, 200), teamToBlock = "2", affectsFlow = "0" };
 	local ent = g_ModeScript.CreateSingleSimpleEntityFromTable(kvs);
 	ent.ValidateScriptScope();
 	printl("Created script_nav_blocker (spit): " + ent.GetName());
@@ -38,7 +38,6 @@
 	DoEntFire("!self", "BlockNav", "", 0, null, ent);
 }
 
-//Taken from Left4Bots2, to help with the bot's pathfinding
 // Handles the dodging of the spitter's acid dropped upon spitter's death
 ::SurvivorBots_Human_Tactics.FindSpitterDeathPool <- function (spitterpos)
 {

@@ -19,17 +19,12 @@
 		if ("weapon" in params)
 			weapon = params["weapon"];
 
-		if (currentBotNavArea != null && currentBotNavArea.IsDamaging())
-			SurvivorBots_Human_Tactics.TryDodgeSpit(player);
-		//If the damage came from spit or flame, continue below
-		else if (weapon == "insect_swarm" || weapon == "inferno")
-		{
-			SurvivorBots_Human_Tactics.TryDodgeSpit(player);
-		}
+		//Only want to check for fire, since spit is already covered in other functions
+		if (currentBotNavArea != null && currentBotNavArea.IsDamaging() && weapon == "inferno")
+			SurvivorBots_Human_Tactics.TryDodgeSpit(player, null, currentBotNavArea.GetCenter());
 	}
 }
 
-//Taken from Left4Bots2, to help with the bot's pathfinding
 ::SurvivorBots_Human_Tactics.Events.OnGameEvent_spit_burst <- function (params)
 {
 	if (!SurvivorBots_Human_Tactics.SurvivorsBeenInitialized)
@@ -52,7 +47,6 @@
 	Left4Timers.AddTimer(null, 3.8, ::SurvivorBots_Human_Tactics.SpitterSpitBlockNav.bindenv(::SurvivorBots_Human_Tactics), { spit_ent = spit });
 }
 
-//Taken from Left4Bots2 for now
 // when "player_death" and "spitter_killed" events fire, can not find acid pool, but in "zombie_death" could
 // https://github.com/smilz0/Left4Bots/issues/68
 ::SurvivorBots_Human_Tactics.Events.OnGameEvent_zombie_death <- function (params)

@@ -98,7 +98,6 @@ IncludeScript("survivorbots_human_tactics_settings");
 	return bot && bot.IsValid() && IsPlayerABot(bot);
 }
 
-//Taken from Left4Bots2, to help with the bot's pathfinding
 ::SurvivorBots_Human_Tactics.BotHighPriorityMove <- function (bot, destPos)
 {
 	if (!destPos || !IsHandledBot(bot))
