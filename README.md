@@ -37,6 +37,7 @@ Sources of information that were vital in developing this addon:
 - [Left 4 Dead 2 Modding Wiki](https://developer.valvesoftware.com/wiki/Left_4_Dead_2/Docs): Main modding documentation page
 - [Left 4 Dead 2 Vscript](https://github.com/keyCat/left4dead2-vscripts): Unpacked base game files into readable codes 
 - [Left 4 Dead 2 Script Functions](https://developer.valvesoftware.com/wiki/Left_4_Dead_2/Scripting/Script_Functions): Lists available base game functions to call
+- [Left 4 Dead 2 Events](https://developer.valvesoftware.com/wiki/Left_4_Dead_2/Scripting/Game_Events): Lists available game events to utilize and add onto
 - [Squirrel Language Documentation](http://squirrel-lang.org/squirreldoc/reference/index.html): Basics of Squirrel, which Left 4 Dead 2 uses
 - [VPKEdit](https://vpkedit.com/): Extract Source Engine files, i.e. weapon details and stats
 - [L4D2 Survivor Bot AI Improver](https://github.com/Emana202/L4D2-Survivor-Bot-AI-Improver): SourceMod mod on bot AI, added major functionalities. Used as inspiration and learning example
